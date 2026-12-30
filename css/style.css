@@ -568,3 +568,5 @@ p { margin: 0; max-width: 65ch; }
 .specs dt { font-family: var(--font-label); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.72rem; color: var(--muted); }
 .specs dd { margin: 0.15rem 0 0; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
 .listing-blurb { color: var(--muted); font-size: 0.97rem; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

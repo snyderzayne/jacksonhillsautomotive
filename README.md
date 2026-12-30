@@ -17,11 +17,11 @@ Plain HTML/CSS/JS with no build step. Open `index.html` in a browser to view it,
 ## Updating cars for sale
 Each car in `for-sale.html` is one `<article class="listing">` block. Copy a block to add a car, delete one to remove it. Change the photo, name, price, specs and blurb inside it. The badge class sets the label: `badge-available`, `badge-pending` or `badge-sold`. `data-cat` (classics, performance, trucks) controls the filter. The "Ask about this car" link fills in the car's name on the contact form, so keep the `?vehicle=` part matching the car's name.
 
-## Making the contact form send email
-The form currently shows a "not connected yet" note. To make it deliver messages, sign up for a form service such as Formspree, then add its URL to the form tag in `contact.html`:
+## Contact form (Netlify Forms)
+The form in `contact.html` is set up for Netlify Forms. Netlify finds it automatically when the site deploys (form name: `contact`), so there's nothing to configure in code.
 
-```html
-<form class="form" id="contact-form" action="https://formspree.io/f/XXXXXXX" method="POST">
-```
+1. In Netlify, open the site, go to **Forms**, and make sure form detection is enabled. Redeploy once after turning it on.
+2. Submissions appear under **Forms → contact**.
+3. To get them by email, go to **Site configuration → Notifications → Emails and webhooks → Form submission notifications** and add your address.
 
-Once `action` is set, the script lets the form submit normally.
+A hidden honeypot field filters out most spam bots. If JavaScript is off, the form still submits and lands on `thanks.html`.

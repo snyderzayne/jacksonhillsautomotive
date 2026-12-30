@@ -57,7 +57,7 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) close(); });
   }
 
-  // Contact form. Until a form service is connected (see README), show a friendly notice.
+  // Contact form, delivered by Netlify Forms (detected from the form's data-netlify attribute).
   var form = document.getElementById("contact-form");
   if (form) {
     // Prefill the vehicle from a For Sale "Ask about this car" link.
@@ -69,13 +69,29 @@
       }
     }
     form.addEventListener("submit", function (e) {
-      if (form.getAttribute("action")) return; // a real endpoint is configured
       e.preventDefault();
       var status = document.getElementById("form-status");
+      var button = form.querySelector('button[type="submit"]');
       if (!form.checkValidity()) { form.reportValidity(); return; }
-      status.hidden = false;
-      status.textContent = "Thanks, " + (form.elements.name.value.split(" ")[0] || "friend") +
-        ". This form isn't connected to an inbox yet, so please call or email us using the details on this page.";
+      var first = form.elements.name.value.trim().split(" ")[0] || "friend";
+      button.disabled = true;
+      button.textContent = "Sending...";
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(form)).toString()
+      }).then(function (res) {
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        status.hidden = false;
+        status.textContent = "Thanks, " + first + ". Your message is on its way and we'll get back to you soon.";
+      }).catch(function () {
+        status.hidden = false;
+        status.textContent = "Sorry, your message didn't send. Please try again, or call or email us using the details on this page.";
+      }).then(function () {
+        button.disabled = false;
+        button.textContent = "Send message";
+      });
     });
   }
 })();
